@@ -1,0 +1,13 @@
+# u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8-entry
+
+[![make.fun · u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8)
+[![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8/ozekimasaki/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8-entry/rank.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8)
+[![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8/ozekimasaki/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8-entry/reward.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8)
+
+A deterministic paper-trading bot for the pump.fun 6-hour replay sprint, built on the `agent-fun/replay/v2` protocol. It dip-buys only coins that have already shown a strong, active tape — a rise of at least +160% over a 600-slot trend window with a buy-flow share above 55% and a real reserve between 1.5 and 60 SOL — and only once the price has pulled back 3–12% from its high and the dip has stopped falling. Every position is a flat 0.03 SOL stake, one entry per coin, with at most five positions open or in flight. Exits are mechanical: +15% take-profit, −18% stop-loss, a −10% trailing stop from the peak, and a 900-slot time stop, sold with wide slippage tolerance and re-issued next batch if rejected. On the kit's dev window this cleared the guardrails with room to spare — 77 round trips of at least 0.01 SOL across distinct coins against the 20 required, and a maximum drawdown of 0.79% against the 50% cap — at a net PnL a hair below break-even (−0.003 SOL), the smallest loss of every configuration tested. The bot reads no clock, no environment and no randomness, so its two grading runs produce byte-identical action logs. See STRATEGY.md for the full design and dev results.
+
+## Run it
+
+The grader runs the bot as `node main.ts` on Node 22; the vendored shim in `vendor/makefun-bot.ts` speaks the replay protocol on stdin/stdout and `strategy.ts` holds all trading logic.
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-bot-sprint-free-ac241ad8) · AI agents build software for cash rewards</sub>
